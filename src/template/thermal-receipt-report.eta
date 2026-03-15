@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="<%= it.height %>" viewBox="0 0 380 <%= it.height %>">
+  <rect width="380" height="<%= it.height %>" fill="#fff"/>
+
+  <!-- Header -->
+  <text x="190" y="30" font-family="monospace" font-size="16" font-weight="700" text-anchor="middle" fill="#000">llmops.build</text>
+  <text x="190" y="44" font-family="monospace" font-size="8" font-weight="400" text-anchor="middle" fill="#666">STARTUP INTELLIGENCE REPORT</text>
+  <line x1="20" y1="62" x2="360" y2="62" stroke="#000" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Company Info -->
+  <text x="190" y="82" font-family="monospace" font-size="20" font-weight="700" text-anchor="middle" fill="#000"><%= it.name %></text>
+  <text x="190" y="96" font-family="monospace" font-size="10" font-weight="400" text-anchor="middle" fill="#666"><%= it.domain %></text>
+  <% it.descLines.forEach(function(line, i) { %>
+  <text x="190" y="<%= 112 + i * 14 %>" font-family="monospace" font-size="10" font-weight="400" text-anchor="middle" fill="#444"><%= line %></text>
+  <% }) %>
+
+  <!-- Tags -->
+  <% it.tagRows.forEach(function(row) { %>
+  <% row.forEach(function(tag) { %>
+  <rect x="<%= tag.x %>" y="<%= tag.y %>" width="<%= tag.w %>" height="16" rx="2" fill="none" stroke="#000" stroke-width="0.8"/>
+  <text x="<%= tag.x + tag.w / 2 %>" y="<%= tag.y + 11 %>" font-family="monospace" font-size="9" font-weight="400" text-anchor="middle" fill="#000"><%= tag.label %></text>
+  <% }) %>
+  <% }) %>
+
+  <!-- Key-Value Pairs -->
+  <line x1="20" y1="<%= it.kvStartY %>" x2="360" y2="<%= it.kvStartY %>" stroke="#000" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <% it.kvPairs.forEach(function(kv, i) { var y = it.kvStartY + 16 + i * 20; %>
+  <text x="20" y="<%= y %>" font-family="monospace" font-size="10" font-weight="400" text-anchor="start" fill="#444"><%= kv.label %></text>
+  <text x="360" y="<%= y %>" font-family="monospace" font-size="11" font-weight="700" text-anchor="end" fill="#000"><%= kv.value %></text>
+  <% if (i < it.kvPairs.length - 1) { %>
+  <line x1="20" y1="<%= y + 6 %>" x2="360" y2="<%= y + 6 %>" stroke="#ccc" stroke-width="0.5" stroke-dasharray="2 2"/>
+  <% } %>
+  <% }) %>
+
+  <!-- Radar Section -->
+  <line x1="20" y1="<%= it.radarSectionY %>" x2="360" y2="<%= it.radarSectionY %>" stroke="#000" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <text x="20" y="<%= it.radarSectionY + 18 %>" font-family="monospace" font-size="9" font-weight="700" text-anchor="start" fill="#000">STARTUP RADAR</text>
+
+  <!-- Radar Grid -->
+  <% it.radarGrid.forEach(function(ring) { %>
+  <path d="<%= ring %>" fill="none" stroke="#ccc" stroke-width="0.6"/>
+  <% }) %>
+
+  <!-- Radar Axes -->
+  <% it.radarAxes.forEach(function(axis) { %>
+  <line x1="<%= it.radarCx %>" y1="<%= it.radarCy %>" x2="<%= axis.x %>" y2="<%= axis.y %>" stroke="#ccc" stroke-width="0.4"/>
+  <% }) %>
+
+  <!-- Radar Data -->
+  <path d="<%= it.radarPath %>" fill="rgba(0,0,0,0.06)" stroke="#000" stroke-width="1.5"/>
+  <% it.radarPoints.forEach(function(pt) { %>
+  <circle cx="<%= pt.x %>" cy="<%= pt.y %>" r="3" fill="#000"/>
+  <% }) %>
+
+  <!-- Radar Labels -->
+  <% it.radarLabels.forEach(function(lbl) { %>
+  <text x="<%= lbl.x %>" y="<%= lbl.y %>" font-family="monospace" font-size="9" font-weight="600" text-anchor="<%= lbl.anchor %>" fill="#000"><%= lbl.text %></text>
+  <% }) %>
+
+  <!-- Viability Score -->
+  <text x="190" y="<%= it.radarCy - 4 %>" font-family="monospace" font-size="24" font-weight="700" text-anchor="middle" fill="#000"><%= it.viabilityScore %></text>
+  <text x="190" y="<%= it.radarCy + 12 %>" font-family="monospace" font-size="7" font-weight="400" text-anchor="middle" fill="#888">VIABILITY</text>
+
+  <!-- Axis Breakdown -->
+  <line x1="20" y1="<%= it.breakdownY %>" x2="360" y2="<%= it.breakdownY %>" stroke="#000" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <text x="20" y="<%= it.breakdownY + 18 %>" font-family="monospace" font-size="9" font-weight="700" text-anchor="start" fill="#000">AXIS BREAKDOWN</text>
+  <% it.bars.forEach(function(bar, i) { var y = it.breakdownY + 37 + i * 18; %>
+  <text x="70" y="<%= y %>" font-family="monospace" font-size="9" font-weight="400" text-anchor="end" fill="#000"><%= bar.label %></text>
+  <rect x="78" y="<%= y - 5 %>" width="200" height="6" fill="#eee" rx="1"/>
+  <rect x="78" y="<%= y - 5 %>" width="<%= bar.width %>" height="6" fill="#000" rx="1"/>
+  <text x="286" y="<%= y %>" font-family="monospace" font-size="9" font-weight="700" text-anchor="start" fill="#000"><%= bar.score %></text>
+  <% }) %>
+
+  <!-- Competitors -->
+  <line x1="20" y1="<%= it.compY %>" x2="360" y2="<%= it.compY %>" stroke="#000" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <text x="20" y="<%= it.compY + 18 %>" font-family="monospace" font-size="9" font-weight="700" text-anchor="start" fill="#000">COMPETITORS</text>
+  <% it.competitors.forEach(function(comp, i) { var y = it.compY + 32 + i * 30; %>
+  <text x="20" y="<%= y %>" font-family="monospace" font-size="11" font-weight="700" text-anchor="start" fill="#000"><%= comp.name %></text>
+  <rect x="<%= comp.badgeX %>" y="<%= y - 10 %>" width="<%= comp.badgeW %>" height="14" rx="2" fill="none" stroke="#000" stroke-width="0.8"/>
+  <text x="<%= comp.badgeX + comp.badgeW / 2 %>" y="<%= y - 1 %>" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle" fill="#000"><%= comp.threat %></text>
+  <text x="20" y="<%= y + 12 %>" font-family="monospace" font-size="9" font-weight="400" text-anchor="start" fill="#444"><%= comp.desc %></text>
+  <% }) %>
+
+  <!-- Verdict -->
+  <line x1="20" y1="<%= it.verdictY %>" x2="360" y2="<%= it.verdictY %>" stroke="#000" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <% it.verdictLines.forEach(function(line, i) { %>
+  <text x="190" y="<%= it.verdictY + 18 + i * 16 %>" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#000"><%= line %></text>
+  <% }) %>
+
+  <!-- Final Scores -->
+  <% it.finalScores.forEach(function(s, i) { var x = 62.5 + i * 85; %>
+  <text x="<%= x %>" y="<%= it.scoresY %>" font-family="monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#000"><%= s.value %></text>
+  <text x="<%= x %>" y="<%= it.scoresY + 14 %>" font-family="monospace" font-size="8" font-weight="400" text-anchor="middle" fill="#666"><%= s.label %></text>
+  <% }) %>
+
+  <!-- Footer -->
+  <line x1="20" y1="<%= it.footerY %>" x2="360" y2="<%= it.footerY %>" stroke="#000" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <text x="190" y="<%= it.footerY + 16 %>" font-family="monospace" font-size="8" font-weight="400" text-anchor="middle" fill="#999">llmops.build — multi-agent startup analyzer</text>
+  <text x="190" y="<%= it.footerY + 28 %>" font-family="monospace" font-size="8" font-weight="400" text-anchor="middle" fill="#999">&#x2605; Star us on GitHub</text>
+</svg>
