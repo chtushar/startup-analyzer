@@ -13,7 +13,7 @@
   "packageManager": "pnpm@10.29.2",
   "dependencies": {
     "@hono/node-server": "^1.19.11",
-    "@llmops/sdk": "0.6.9-beta.2",
+    "@llmops/sdk": "0.6.10",
     "@openai/agents": "^0.7.1",
     "@resvg/resvg-js": "^2.6.2",
     "eta": "^4.5.1",

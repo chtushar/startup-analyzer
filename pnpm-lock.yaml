@@ -12,8 +12,8 @@ importers:
         specifier: ^1.19.11
         version: 1.19.11(hono@4.12.8)
       '@llmops/sdk':
-        specifier: 0.6.9-beta.2
-        version: 0.6.9-beta.2(@babel/core@7.29.0)(@babel/runtime@7.28.6)(@babel/template@7.28.6)(@codemirror/autocomplete@6.20.1)(@codemirror/language@6.12.2)(@codemirror/lint@6.9.5)(@codemirror/search@6.6.0)(@codemirror/state@6.6.0)(@codemirror/theme-one-dark@6.1.3)(@types/node@25.5.0)(codemirror@6.0.2)(esbuild@0.27.4)(lightningcss@1.32.0)(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react-is@19.2.4)(react@19.2.4)(redux@5.0.1)(vite@8.0.0(@types/node@25.5.0)(esbuild@0.27.4)(yaml@2.8.2))(ws@8.19.0)(yaml@2.8.2)(yjs@13.6.30)(zod@4.3.6)
+        specifier: 0.6.10
+        version: 0.6.10(@babel/core@7.29.0)(@babel/runtime@7.28.6)(@babel/template@7.28.6)(@codemirror/autocomplete@6.20.1)(@codemirror/language@6.12.2)(@codemirror/lint@6.9.5)(@codemirror/search@6.6.0)(@codemirror/state@6.6.0)(@codemirror/theme-one-dark@6.1.3)(@types/node@25.5.0)(codemirror@6.0.2)(esbuild@0.27.4)(lightningcss@1.32.0)(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react-is@19.2.4)(react@19.2.4)(redux@5.0.1)(vite@8.0.0(@types/node@25.5.0)(esbuild@0.27.4)(yaml@2.8.2))(ws@8.19.0)(yaml@2.8.2)(yjs@13.6.30)(zod@4.3.6)
       '@openai/agents':
         specifier: ^0.7.1
         version: 0.7.1(@cfworker/json-schema@4.1.1)(ws@8.19.0)(zod@4.3.6)
@@ -608,20 +608,20 @@ packages:
   '@lezer/lr@1.4.8':
     resolution: {integrity: sha512-bPWa0Pgx69ylNlMlPvBPryqeLYQjyJjqPx+Aupm5zydLIF3NE+6MMLT8Yi23Bd9cif9VS00aUebn+6fDIGBcDA==}
 
-  '@llmops/app@0.6.9-beta.2':
-    resolution: {integrity: sha512-ByZwsPdy9m3aeyKkT2dBpPR1niWERDFvISzSJClZaKy1v7NMU8yLzF9AvcrJggnWZqrtDm8w4DL26uW8IV1Uqw==}
+  '@llmops/app@0.6.10':
+    resolution: {integrity: sha512-atSecLHcIY1RvmTQ7HGJ2ofmAOttZ1Ni2FY25BUHZ9yXRYQb612J5xK+aO1oYyx28keqpbglTmXvrAExjiqtPg==}
     peerDependencies:
       react: ^19.2.1
       react-dom: ^19.2.1
 
-  '@llmops/core@0.6.9-beta.2':
-    resolution: {integrity: sha512-T6sxlmH/m2Tecvr6Nv9E9k5h55zMuEnoCb5zdsTmKoTUlOg68smmbnKQ+k7x4SrI2D8Ngsnl5ljVSIeG0oesdg==}
+  '@llmops/core@0.6.10':
+    resolution: {integrity: sha512-WTGQF5mG6dr08FfUiu6IuqVeY5E2FrAQtl20Wno7vXojI5zbb/N9gSCgJVXJqVEoLM1rxOnDSgV8eXtBmcM4bQ==}
 
-  '@llmops/gateway@0.6.9-beta.2':
-    resolution: {integrity: sha512-ww8f+8lEgHI4DKXnzW6ap0dnzVY06ZRGlRsAGOhJs/GbUztaLojVcBgVi4xRnbjVQw3mu80XSrWZqPxXvSSakQ==}
+  '@llmops/gateway@0.6.10':
+    resolution: {integrity: sha512-X+yKO9TWtnOkhM0PnVhY88F5t8RaS+V9L8M9Pe3SEaXGi/nkfwTm0CXHxdRpRxpyFauZJaiqf3Lw9aTaixloDg==}
 
-  '@llmops/sdk@0.6.9-beta.2':
-    resolution: {integrity: sha512-VxvtTBBJI6vB7n9y/WqhX3LGjzuJFNxt/fGN0+Z+Q2TBYYTpd791LKvgFBEo2ekup9Ivs/Ob1ghVKB8Z3bNGFg==}
+  '@llmops/sdk@0.6.10':
+    resolution: {integrity: sha512-pttYNeBYzu/wVhS3/GWXXKmpyuJflFaLnm+DHdxLO6hZcgAw3w+QnG+Mz8jXb/K7foHU0e9dD+ybFFUDGNRalg==}
 
   '@marijn/find-cluster-break@1.0.2':
     resolution: {integrity: sha512-l0h88YhZFyKdXIFNfSWpyjStDjGHwZ/U7iobcK1cQQD8sejsONdQtTVU+1wVN1PBw40PiiHB1vA5S7VTfQiP9g==}
@@ -4017,7 +4017,7 @@ snapshots:
     dependencies:
       '@lezer/common': 1.5.1
 
-  '@llmops/app@0.6.9-beta.2(@babel/core@7.29.0)(@babel/runtime@7.28.6)(@babel/template@7.28.6)(@codemirror/autocomplete@6.20.1)(@codemirror/language@6.12.2)(@codemirror/lint@6.9.5)(@codemirror/search@6.6.0)(@codemirror/state@6.6.0)(@codemirror/theme-one-dark@6.1.3)(@types/node@25.5.0)(codemirror@6.0.2)(esbuild@0.27.4)(lightningcss@1.32.0)(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react-is@19.2.4)(react@19.2.4)(redux@5.0.1)(vite@8.0.0(@types/node@25.5.0)(esbuild@0.27.4)(yaml@2.8.2))(ws@8.19.0)(yaml@2.8.2)(yjs@13.6.30)(zod@4.3.6)':
+  '@llmops/app@0.6.10(@babel/core@7.29.0)(@babel/runtime@7.28.6)(@babel/template@7.28.6)(@codemirror/autocomplete@6.20.1)(@codemirror/language@6.12.2)(@codemirror/lint@6.9.5)(@codemirror/search@6.6.0)(@codemirror/state@6.6.0)(@codemirror/theme-one-dark@6.1.3)(@types/node@25.5.0)(codemirror@6.0.2)(esbuild@0.27.4)(lightningcss@1.32.0)(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react-is@19.2.4)(react@19.2.4)(redux@5.0.1)(vite@8.0.0(@types/node@25.5.0)(esbuild@0.27.4)(yaml@2.8.2))(ws@8.19.0)(yaml@2.8.2)(yjs@13.6.30)(zod@4.3.6)':
     dependencies:
       '@base-ui/react': 1.3.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@codemirror/lang-json': 6.0.2
@@ -4032,8 +4032,8 @@ snapshots:
       '@lexical/markdown': 0.39.0
       '@lexical/react': 0.39.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(yjs@13.6.30)
       '@lexical/rich-text': 0.39.0
-      '@llmops/core': 0.6.9-beta.2(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      '@llmops/gateway': 0.6.9-beta.2
+      '@llmops/core': 0.6.10(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@llmops/gateway': 0.6.10
       '@radix-ui/react-slot': 1.2.4(react@19.2.4)
       '@tanstack/react-query': 5.90.21(react@19.2.4)
       '@tanstack/react-router': 1.167.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -4119,10 +4119,10 @@ snapshots:
       - yjs
       - zod
 
-  '@llmops/core@0.6.9-beta.2(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
+  '@llmops/core@0.6.10(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
     dependencies:
       '@better-auth/utils': 0.3.1
-      '@llmops/gateway': 0.6.9-beta.2
+      '@llmops/gateway': 0.6.10
       '@neondatabase/serverless': 1.0.2
       better-auth: 1.5.5(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       hono: 4.12.8
@@ -4155,7 +4155,7 @@ snapshots:
       - vitest
       - vue
 
-  '@llmops/gateway@0.6.9-beta.2':
+  '@llmops/gateway@0.6.10':
     dependencies:
       '@aws-crypto/sha256-js': 5.2.0
       '@cfworker/json-schema': 4.1.1
@@ -4172,10 +4172,10 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@llmops/sdk@0.6.9-beta.2(@babel/core@7.29.0)(@babel/runtime@7.28.6)(@babel/template@7.28.6)(@codemirror/autocomplete@6.20.1)(@codemirror/language@6.12.2)(@codemirror/lint@6.9.5)(@codemirror/search@6.6.0)(@codemirror/state@6.6.0)(@codemirror/theme-one-dark@6.1.3)(@types/node@25.5.0)(codemirror@6.0.2)(esbuild@0.27.4)(lightningcss@1.32.0)(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react-is@19.2.4)(react@19.2.4)(redux@5.0.1)(vite@8.0.0(@types/node@25.5.0)(esbuild@0.27.4)(yaml@2.8.2))(ws@8.19.0)(yaml@2.8.2)(yjs@13.6.30)(zod@4.3.6)':
+  '@llmops/sdk@0.6.10(@babel/core@7.29.0)(@babel/runtime@7.28.6)(@babel/template@7.28.6)(@codemirror/autocomplete@6.20.1)(@codemirror/language@6.12.2)(@codemirror/lint@6.9.5)(@codemirror/search@6.6.0)(@codemirror/state@6.6.0)(@codemirror/theme-one-dark@6.1.3)(@types/node@25.5.0)(codemirror@6.0.2)(esbuild@0.27.4)(lightningcss@1.32.0)(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react-is@19.2.4)(react@19.2.4)(redux@5.0.1)(vite@8.0.0(@types/node@25.5.0)(esbuild@0.27.4)(yaml@2.8.2))(ws@8.19.0)(yaml@2.8.2)(yjs@13.6.30)(zod@4.3.6)':
     dependencies:
-      '@llmops/app': 0.6.9-beta.2(@babel/core@7.29.0)(@babel/runtime@7.28.6)(@babel/template@7.28.6)(@codemirror/autocomplete@6.20.1)(@codemirror/language@6.12.2)(@codemirror/lint@6.9.5)(@codemirror/search@6.6.0)(@codemirror/state@6.6.0)(@codemirror/theme-one-dark@6.1.3)(@types/node@25.5.0)(codemirror@6.0.2)(esbuild@0.27.4)(lightningcss@1.32.0)(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react-is@19.2.4)(react@19.2.4)(redux@5.0.1)(vite@8.0.0(@types/node@25.5.0)(esbuild@0.27.4)(yaml@2.8.2))(ws@8.19.0)(yaml@2.8.2)(yjs@13.6.30)(zod@4.3.6)
-      '@llmops/core': 0.6.9-beta.2(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@llmops/app': 0.6.10(@babel/core@7.29.0)(@babel/runtime@7.28.6)(@babel/template@7.28.6)(@codemirror/autocomplete@6.20.1)(@codemirror/language@6.12.2)(@codemirror/lint@6.9.5)(@codemirror/search@6.6.0)(@codemirror/state@6.6.0)(@codemirror/theme-one-dark@6.1.3)(@types/node@25.5.0)(codemirror@6.0.2)(esbuild@0.27.4)(lightningcss@1.32.0)(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react-is@19.2.4)(react@19.2.4)(redux@5.0.1)(vite@8.0.0(@types/node@25.5.0)(esbuild@0.27.4)(yaml@2.8.2))(ws@8.19.0)(yaml@2.8.2)(yjs@13.6.30)(zod@4.3.6)
+      '@llmops/core': 0.6.10(mongodb@7.1.0(socks@2.8.7))(pg@8.20.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
     transitivePeerDependencies:
       - '@babel/core'
       - '@babel/runtime'
