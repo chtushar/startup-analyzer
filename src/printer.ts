@@ -1,6 +1,7 @@
-import { existsSync } from "fs";
+import { Resvg } from "@resvg/resvg-js";
+import { existsSync, readFileSync } from "fs";
 import { execFile } from "child_process";
-import { join } from "path";
+import { join, dirname } from "path";
 import type { StartupReport } from "./schema";
 
 // --- Config ---
@@ -60,6 +61,59 @@ function wrapText(text: string, width: number): string[] {
   }
   if (cur) lines.push(cur);
   return lines;
+}
+
+// --- QR code raster ---
+
+const QR_WIDTH_DOTS = 200; // print QR at 200px wide (centered on 384-dot paper)
+const QR_SVG_PATH = join(dirname(import.meta.dirname ?? __dirname), "src", "template", "qr-code.svg");
+
+function qrCodeToRasterCommands(): Buffer {
+  const svg = readFileSync(QR_SVG_PATH, "utf-8");
+  const resvg = new Resvg(svg, {
+    fitTo: { mode: "width", value: QR_WIDTH_DOTS },
+    background: "#ffffff",
+  });
+  const rendered = resvg.render();
+  const rgba = rendered.pixels;
+  const w = rendered.width;
+  const h = rendered.height;
+
+  const widthBytes = Math.ceil(w / 8);
+  const mono = Buffer.alloc(widthBytes * h);
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const idx = (y * w + x) * 4;
+      const r = rgba[idx];
+      const g = rgba[idx + 1];
+      const b = rgba[idx + 2];
+      const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (luminance < 128) {
+        const byteIdx = y * widthBytes + Math.floor(x / 8);
+        const bitIdx = 7 - (x % 8);
+        mono[byteIdx] |= 1 << bitIdx;
+      }
+    }
+  }
+
+  // GS v 0 — raster bit image
+  const header = Buffer.from([
+    GS, 0x76, 0x30, 0x00,
+    widthBytes & 0xff, (widthBytes >> 8) & 0xff,
+    h & 0xff, (h >> 8) & 0xff,
+  ]);
+
+  return Buffer.concat([header, mono]);
+}
+
+// Cache since the QR never changes
+let cachedQrRaster: Buffer | null = null;
+function getQrRaster(): Buffer {
+  if (!cachedQrRaster) {
+    cachedQrRaster = qrCodeToRasterCommands();
+  }
+  return cachedQrRaster;
 }
 
 // --- Report to ESC/POS text ---
@@ -175,8 +229,14 @@ function reportToEscPos(report: StartupReport): Buffer {
   cmd(CMD_ALIGN_LEFT);
   text(line("="));
 
-  // Footer
+  // Footer with QR code
   cmd(CMD_ALIGN_CENTER);
+  text("\n");
+  parts.push(getQrRaster());
+  text("\n");
+  cmd(CMD_BOLD_ON);
+  text("Star us on GitHub\n");
+  cmd(CMD_BOLD_OFF);
   text("llmops.build\n");
   cmd(CMD_ALIGN_LEFT);
 
